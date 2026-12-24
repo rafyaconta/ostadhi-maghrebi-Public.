@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c67">
+<title>أستاذي المغربي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">أ</div><div><h1>أستاذي المغربي</h1><p>مساعد الأستاذ في مهامه اليومية</p></div></div>
+  <span class="offline"><i></i> تخزين محلي</span>
+</header>
+<div class="layout">
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    <button class="navbtn active" data-page="home">الرئيسية</button>
+    <button class="navbtn" data-page="students">التلاميذ</button>
+    <button class="navbtn" data-page="attendance">الحضور والغياب</button>
+    <button class="navbtn" data-page="planner">المذكرة اليومية</button>
+    <button class="navbtn" data-page="grades">التقويم والنقط</button>
+  </nav>
+  <main>
+    <section id="home" class="page active">
+      <div class="welcome"><div><p class="eyebrow">فضاء الأستاذ</p><h2>مرحباً بك 👋</h2><p>نظّم عملك التربوي من مكان واحد.</p></div><div class="welcome-icon">📚</div></div>
+      <div class="stats">
+        <article class="stat"><span>عدد التلاميذ</span><strong id="studentCount">0</strong></article>
+        <article class="stat"><span>حصص المذكرة</span><strong id="lessonCount">0</strong></article>
+        <article class="stat"><span>نقط مسجلة</span><strong id="gradeCount">0</strong></article>
+      </div>
+      <h3>الخدمات</h3>
+      <div class="tiles">
+        <button class="tile" data-go="students"><b>👧🏻</b><strong>تدبير التلاميذ</strong><small>إضافة وتعديل اللوائح</small></button>
+        <button class="tile" data-go="attendance"><b>🗓️</b><strong>الحضور والغياب</strong><small>تسجيل الغياب حسب التاريخ</small></button>
+        <button class="tile" data-go="planner"><b>📝</b><strong>المذكرة اليومية</strong><small>تنظيم الحصص والأنشطة</small></button>
+        <button class="tile" data-go="grades"><b>📊</b><strong>التقويم والنقط</strong><small>تتبع نتائج المتعلمين</small></button>
+      </div>
+      <p class="notice">هذه نسخة أولية. تُحفظ البيانات في هذا الجهاز والمتصفح فقط؛ لا توجد مزامنة أو حسابات.</p>
+    </section>
+
+    <section id="students" class="page">
+      <div class="section-head"><div><p class="eyebrow">قاعدة بيانات القسم</p><h2>التلاميذ</h2></div><button class="primary" id="exportStudents">تصدير CSV</button></div>
+      <form id="studentForm" class="form-card">
+        <h3>إضافة تلميذ(ة)</h3>
+        <div class="fields"><label>الاسم الكامل<input id="studentName" required maxlength="90" placeholder="الاسم والنسب"></label>
+        <label>المستوى<select id="studentLevel"><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option></select></label></div>
+        <button class="primary" type="submit">إضافة إلى اللائحة</button>
+      </form>
+      <div class="section-head compact"><h3>اللائحة</h3><span id="studentTotal" class="muted">0 تلميذ(ة)</span></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>الاسم الكامل</th><th>المستوى</th><th>حذف</th></tr></thead><tbody id="studentsBody"><tr><td colspan="4" class="empty">لا توجد أسماء بعد.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="attendance" class="page">
+      <p class="eyebrow">تتبع المواظبة</p><h2>الحضور والغياب</h2>
+      <div class="form-card">
+        <div class="fields"><label>التاريخ<input type="date" id="attendanceDate"></label><label>التلميذ(ة)<select id="attendanceStudent"></select></label></div>
+        <button class="primary" id="markAbsent">تسجيل غياب</button>
+      </div>
+      <h3>سجل الغياب</h3><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>التلميذ(ة)</th><th>إجراء</th></tr></thead><tbody id="attendanceBody"><tr><td colspan="3" class="empty">لا توجد غيابات مسجلة.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="planner" class="page">
+      <p class="eyebrow">تنظيم العمل اليومي</p><h2>المذكرة اليومية</h2>
+      <form id="lessonForm" class="form-card">
+        <div class="fields">
+          <label>التاريخ<input id="lessonDate" type="date" required></label>
+          <label>التوقيت<input id="lessonTime" placeholder="مثلاً 08:30 - 09:30" required></label>
+          <label>المستوى<select id="lessonLevel"><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option></select></label>
+          <label>المادة<input id="lessonSubject" placeholder="الرياضيات، اللغة الفرنسية..." required></label>
+        </div>
+        <label>الموضوع / النشاط<textarea id="lessonTopic" rows="2" required></textarea></label>
+        <button class="primary">إضافة الحصة</button>
+      </form>
+      <h3>الحصص المسجلة</h3><div id="lessonsList" class="list"></div>
+    </section>
+
+    <section id="grades" class="page">
+      <p class="eyebrow">تتبع التعلمات</p><h2>التقويم والنقط</h2>
+      <form id="gradeForm" class="form-card">
+        <div class="fields"><label>التلميذ(ة)<select id="gradeStudent"></select></label><label>المادة<input id="gradeSubject" required placeholder="المادة"></label><label>النقطة /20<input id="gradeValue" type="number" min="0" max="20" step="0.25" required></label></div>
+        <button class="primary">حفظ النقطة</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>التلميذ(ة)</th><th>المادة</th><th>النقطة</th><th>حذف</th></tr></thead><tbody id="gradesBody"><tr><td colspan="4" class="empty">لا توجد نقط مسجلة.</td></tr></tbody></table></div>
+    </section>
+    <footer>أستاذي المغربي · نسخة تجريبية أولى</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
